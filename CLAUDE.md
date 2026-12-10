@@ -45,3 +45,9 @@ npx -y pagefind@1.3.0 --site public               # 검색 색인 (Actions 와 �
 - `content/_index.md`가 `draft: true`면 홈 페이지가 빌드에서 빠진다(과거에 실제로 발생).
 - 홈 히어로는 격언과 출처가 두 열 전체를 쓰고, 그 아래 버튼·통계와 이미지가 놓인다. GitHub 저장소 카드는 출력하지 않는다.
 - 푸터는 저작권 한 줄만 표시하고, RSS 출력은 `config.toml`의 `disableKinds`로 끈다.
+
+### 섹션 트리
+- 섹션 목록과 일반 글 화면은 `partials/section-tree.html`과 재귀 `section-tree-node.html`로 탐색 트리를 그린다. 홈·검색·태그·404에는 넣지 않는다.
+- 섹션은 제목순, 글은 날짜 내림차순이며 현재 경로만 처음 펼친다. 트리 전체는 Pagefind 색인에서 제외한다.
+- `static/js/section-tree.js`는 패널 표시와 사용자가 접은 경로를 기억한다. 폭 기준은 CSS의 `--tree-narrow`를 읽는다. 960px 미만은 겹치는 패널로 항상 닫혀 시작하고, JS가 없으면 본문 앞에 트리를 표시한다.
+- 오른쪽 목차는 1200px 이상에서만 표시한다.

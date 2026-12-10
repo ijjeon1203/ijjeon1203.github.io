@@ -1,0 +1,9 @@
+<aside id="section-tree" class="section-tree" aria-label="섹션 목록" data-pagefind-ignore>
+  <p class="tree-sort">↓날짜</p>
+  <nav aria-label="섹션과 글">
+    <ul class="tree-root">
+      {{ range site.Sections.ByTitle }}{{ partial "section-tree-node.html" (dict "section" . "current" $) }}{{ end }}
+    </ul>
+  </nav>
+</aside>
+<script src="{{ "js/section-tree.js" | relURL }}" defer></script>
