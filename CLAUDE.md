@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+이 문서는 Claude Code와 Codex가 함께 따르는 저장소 작업 지침이다. Codex는 `AGENTS.md`를 입구로 이 파일을 실제로 읽는다.
 
 ## 개요
 
@@ -43,4 +43,5 @@ npx -y pagefind@1.3.0 --site public               # 검색 색인 (Actions 와 �
   - 날짜: `date` 가 없으면 git 커밋 날짜(`enableGitInfo = true`). 사본은 발행 시점 커밋 날짜가 되므로 원본 frontmatter 에 `date` 를 적는다.
 - `developer.md`, `tennis.md`, `book.md`, `movie.md`는 홈의 "Life" 칩으로 `layouts/index.html`에 이름이 들어 있다(없으면 칩이 안 보인다).
 - `content/_index.md`가 `draft: true`면 홈 페이지가 빌드에서 빠진다(과거에 실제로 발생).
-- 홈의 GitHub 저장소 카드(`partials/github-repos.html`)는 빌드 시점이 아니라 브라우저에서 GitHub API를 호출한다(`site.Params.github` 사용).
+- 홈 히어로는 격언과 출처가 두 열 전체를 쓰고, 그 아래 버튼·통계와 이미지가 놓인다. GitHub 저장소 카드는 출력하지 않는다.
+- 푸터는 저작권 한 줄만 표시하고, RSS 출력은 `config.toml`의 `disableKinds`로 끈다.

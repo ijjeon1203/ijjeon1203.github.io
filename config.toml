@@ -3,6 +3,7 @@ languageCode = "ko-kr"
 title = "JJunney's Blog"
 enableGitInfo = true
 pluralizeListTitles = false
+disableKinds = ["rss"]
 
 [params]
 github = "ijjeon1203"

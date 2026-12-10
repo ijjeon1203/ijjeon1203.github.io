@@ -4,10 +4,12 @@
 
 <section class="hero">
   <div class="container hero-inner">
-    <div class="hero-text">
+    <div class="hero-heading">
       <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Dev notes &amp; archive</p>
-      <h1 class="hero-title">기록하고,<br>정리하고,<br><span class="accent">다시 꺼내 쓰는</span> 곳.</h1>
-      <p class="hero-lead">리눅스 · 임베디드 · MLOps · Python을 공부하며 남긴 메모와 삽질 기록.</p>
+      <h1 class="hero-title">What I cannot create, I do not understand.</h1>
+      <p class="hero-source">— Richard Feynman</p>
+    </div>
+    <div class="hero-text">
       <div class="hero-actions">
         <a class="btn btn-primary" href="#recent">최근 글 보기</a>
         <a class="btn btn-ghost" href="https://github.com/{{ site.Params.github }}" target="_blank" rel="noopener">GitHub &nearr;</a>
@@ -66,13 +68,4 @@
   </div>
 </section>
 
-<section class="block">
-  <div class="container">
-    <div class="block-head">
-      <h2 class="block-title"><span class="block-index">03</span>Repositories</h2>
-      <a class="block-more" href="https://github.com/{{ site.Params.github }}?tab=repositories" target="_blank" rel="noopener">전체 보기 &nearr;</a>
-    </div>
-    {{ partial "github-repos.html" . }}
-  </div>
-</section>
 {{ end }}
