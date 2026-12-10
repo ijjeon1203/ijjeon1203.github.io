@@ -60,8 +60,9 @@
 <section class="block" id="recent">
   <div class="container">
     <div class="block-head">
-      <h2 class="block-title"><span class="block-index">02</span>Recent</h2>
+      <h2 class="block-title"><span class="block-index">02</span>Recent <span class="sort-label">↓날짜</span></h2>
     </div>
+    {{ if not $posts }}<p class="empty-list">아직 글이 없습니다</p>{{ end }}
     <div class="post-list">
       {{ range first 8 $posts }}{{ partial "post-row.html" . }}{{ end }}
     </div>

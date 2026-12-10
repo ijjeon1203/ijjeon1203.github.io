@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  --bg: #0a0a0b;
+  --bg: #0a0a0b; /* baseof.html의 theme-color도 같은 값으로 관리한다. */
   --bg-soft: #0f0f11;
   --surface: #141417;
   --surface-2: #1a1a1e;
@@ -12,10 +12,17 @@
   --text: #ececef;
   --text-dim: #a1a1aa;
   --text-mute: #6b6b75;
+  --text-strong: #fff;
+  --text-prose: #d4d4d8;
+  --code-inline: #ff8a95;
+  --code-bg: #0d0d10;
+  --avatar-from: #1f1f24;
+  --avatar-to: #0c0c0e;
   --red: #e11d2e;
+  --red-rgb: 225, 29, 46;
   --red-bright: #ff3b4e;
-  --red-glow: rgba(225, 29, 46, 0.35);
-  --red-tint: rgba(225, 29, 46, 0.1);
+  --red-glow: rgba(var(--red-rgb), 0.35);
+  --red-tint: rgba(var(--red-rgb), 0.1);
 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -58,7 +65,7 @@ img { max-width: 100%; height: auto; }
 
 a { color: inherit; text-decoration: none; }
 
-::selection { background: var(--red); color: #fff; }
+::selection { background: var(--red); color: var(--text-strong); }
 
 :focus-visible {
   outline: 2px solid var(--red-bright);
@@ -136,7 +143,7 @@ a { color: inherit; text-decoration: none; }
 
 .nav-link:hover { color: var(--text); background: var(--surface-2); }
 
-.nav-link.is-active { color: #fff; }
+.nav-link.is-active { color: var(--text-strong); }
 
 .nav-link.is-active::after {
   content: "";
@@ -161,7 +168,7 @@ a { color: inherit; text-decoration: none; }
   transition: color 0.2s, border-color 0.2s;
 }
 
-.icon-link:hover { color: #fff; border-color: var(--red); }
+.icon-link:hover { color: var(--text-strong); border-color: var(--red); }
 
 /* ---------- Buttons / chips ---------- */
 
@@ -179,7 +186,7 @@ a { color: inherit; text-decoration: none; }
 
 .btn-primary {
   background: var(--red);
-  color: #fff;
+  color: var(--text-strong);
   box-shadow: 0 8px 24px -8px var(--red-glow);
 }
 
@@ -231,7 +238,7 @@ a { color: inherit; text-decoration: none; }
   margin-left: 4px;
 }
 
-.chip:hover { color: #fff; border-color: var(--red); background: var(--red-tint); }
+.chip:hover { color: var(--text-strong); border-color: var(--red); background: var(--red-tint); }
 
 /* ---------- Home hero ---------- */
 
@@ -247,8 +254,8 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(600px 400px at 85% 30%, rgba(225, 29, 46, 0.22), transparent 70%),
-    radial-gradient(500px 300px at 10% 110%, rgba(225, 29, 46, 0.08), transparent 70%);
+    radial-gradient(600px 400px at 85% 30%, rgba(var(--red-rgb), 0.22), transparent 70%),
+    radial-gradient(500px 300px at 10% 110%, rgba(var(--red-rgb), 0.08), transparent 70%);
   pointer-events: none;
 }
 
@@ -370,9 +377,9 @@ a { color: inherit; text-decoration: none; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 40%, #1f1f24, #0c0c0e 70%);
+  background: radial-gradient(circle at 50% 40%, var(--avatar-from), var(--avatar-to) 70%);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 0 0 12px rgba(225, 29, 46, 0.05), 0 30px 80px -20px var(--red-glow);
+  box-shadow: 0 0 0 12px rgba(var(--red-rgb), 0.05), 0 30px 80px -20px var(--red-glow);
 }
 
 .avatar-ring::before {
@@ -380,7 +387,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(225, 29, 46, 0.45);
+  border: 1.5px dashed rgba(var(--red-rgb), 0.45);
   animation: spin 40s linear infinite;
 }
 
@@ -418,6 +425,21 @@ a { color: inherit; text-decoration: none; }
   font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.03em;
+}
+
+.sort-label {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--text-dim);
+}
+
+.empty-list {
+  margin: 10px 0 0;
+  text-align: left;
+  color: var(--text-dim);
 }
 
 .block-index {
@@ -588,7 +610,7 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   padding: 64px 0 40px;
   border-bottom: 1px solid var(--border);
-  background: radial-gradient(700px 240px at 0% 0%, rgba(225, 29, 46, 0.12), transparent 70%);
+  background: radial-gradient(700px 240px at 0% 0%, rgba(var(--red-rgb), 0.12), transparent 70%);
 }
 
 .breadcrumb {
@@ -715,7 +737,7 @@ a { color: inherit; text-decoration: none; }
 .prose {
   font-size: 1.02rem;
   line-height: 1.85;
-  color: #d4d4d8;
+  color: var(--text-prose);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -818,14 +840,14 @@ a { color: inherit; text-decoration: none; }
   background: var(--surface-2);
   font-family: var(--font-mono);
   font-size: 0.86em;
-  color: #ff8a95;
+  color: var(--code-inline);
 }
 
 .prose pre {
   padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #0d0d10 !important;
+  background: var(--code-bg) !important;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.86rem;
@@ -932,7 +954,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Search (SITE-007, Pagefind UI) ---------- */
 
-.icon-link.is-active { color: #fff; border-color: var(--red); }
+.icon-link.is-active { color: var(--text-strong); border-color: var(--red); }
 
 .search-page { padding-top: 8px; padding-bottom: 96px; }
 
@@ -952,7 +974,7 @@ a { color: inherit; text-decoration: none; }
 
 #search .pagefind-ui__result-link { color: var(--text); }
 #search .pagefind-ui__result-excerpt { color: var(--text-dim); }
-#search mark { background: var(--red-tint); color: #fff; }
+#search mark { background: var(--red-tint); color: var(--text-strong); }
 
 /* ---------- Section tree (SITE-022) ---------- */
 .tree-layout {

@@ -4,7 +4,8 @@
   <div class="container">
     {{ partial "breadcrumb.html" . }}
     <h1 class="page-title">{{ partial "func/title.html" . }}</h1>
-    <p class="page-sub">{{ len .RegularPagesRecursive }} posts</p>
+    {{ if not .RegularPagesRecursive }}<p class="empty-list">아직 글이 없습니다</p>{{ end }}
+    <p class="page-sub">{{ len .RegularPagesRecursive }} posts <span class="sort-label">↓날짜</span></p>
   </div>
 </section>
 
