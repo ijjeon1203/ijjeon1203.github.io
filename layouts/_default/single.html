@@ -1,12 +1,12 @@
 {{ define "main" }}
 {{- $toc := .TableOfContents }}
 {{- $hasToc := in $toc "<li" }}
-<article class="article">
+<article class="article" data-pagefind-body>
   <header class="page-hero">
     <div class="container">
-      {{ partial "breadcrumb.html" . }}
-      <h1 class="page-title">{{ partial "func/title.html" . }}</h1>
-      <div class="article-meta">
+      <div data-pagefind-ignore>{{ partial "breadcrumb.html" . }}</div>
+      <h1 class="page-title" data-pagefind-meta="title">{{ partial "func/title.html" . }}</h1>
+      <div class="article-meta" data-pagefind-ignore>
         {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
         <span>{{ .ReadingTime }}분 읽기</span>
         {{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
@@ -19,7 +19,7 @@
       {{ .Content }}
     </div>
     {{ if $hasToc }}
-    <aside class="toc" aria-label="목차">
+    <aside class="toc" aria-label="목차" data-pagefind-ignore>
       <p class="toc-title">On this page</p>
       {{ $toc }}
     </aside>
@@ -27,7 +27,7 @@
   </div>
 
   {{ if or .PrevInSection .NextInSection }}
-  <nav class="container pager" aria-label="이전/다음 글">
+  <nav class="container pager" aria-label="이전/다음 글" data-pagefind-ignore>
     {{ with .NextInSection }}<a class="pager-link" href="{{ .RelPermalink }}"><span>&larr; 이전 글</span><strong>{{ partial "func/title.html" . }}</strong></a>{{ else }}<span></span>{{ end }}
     {{ with .PrevInSection }}<a class="pager-link is-next" href="{{ .RelPermalink }}"><span>다음 글 &rarr;</span><strong>{{ partial "func/title.html" . }}</strong></a>{{ end }}
   </nav>

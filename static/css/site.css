@@ -1016,3 +1016,27 @@ a { color: inherit; text-decoration: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Search (SITE-007, Pagefind UI) ---------- */
+
+.icon-link.is-active { color: #fff; border-color: var(--red); }
+
+.search-page { padding-top: 8px; padding-bottom: 96px; }
+
+.search-missing { color: var(--text-mute); }
+
+#search {
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--red-bright);
+  --pagefind-ui-text: var(--text);
+  --pagefind-ui-background: var(--surface);
+  --pagefind-ui-border: var(--border-strong);
+  --pagefind-ui-tag: var(--surface-2);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: var(--radius-sm);
+  --pagefind-ui-font: var(--font-sans);
+}
+
+#search .pagefind-ui__result-link { color: var(--text); }
+#search .pagefind-ui__result-excerpt { color: var(--text-dim); }
+#search mark { background: var(--red-tint); color: #fff; }
