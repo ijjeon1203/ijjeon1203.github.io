@@ -51,3 +51,11 @@ npx -y pagefind@1.3.0 --site public               # 검색 색인 (Actions 와 �
 - 섹션은 제목순, 글은 날짜 내림차순이며 현재 경로만 처음 펼친다. 트리 전체는 Pagefind 색인에서 제외한다.
 - `static/js/section-tree.js`는 패널 표시와 사용자가 접은 경로를 기억한다. 폭 기준은 CSS의 `--tree-narrow`를 읽는다. 960px 미만은 겹치는 패널로 항상 닫혀 시작하고, JS가 없으면 본문 앞에 트리를 표시한다.
 - 오른쪽 목차는 1200px 이상에서만 표시한다.
+
+### 홈 Now 일정
+
+- 홈 `03 Now`는 `layouts/partials/now-board.html`이 공개용 `data/schedule.yaml`을 읽어 그린다. 이 파일도 공개되므로 사이트에 공개할 제목과 일정 필드만 적는다.
+- 사람이 파일을 직접 고친 뒤 push하면 Actions가 다시 빌드한다. 최초 내용은 `tasks: []`이며, 파일이 없거나 유효한 항목이 없으면 `공개한 일정이 없습니다`를 표시한다.
+- 최상위 `updated: 'YYYY-MM-DD'`는 발행 기준일이다. 편집할 때 갱신하며 없으면 발행 기준 표시를 생략한다. `tasks` 항목은 필수 `title`, `status`(`todo`·`progress`·`done`)와 선택 `due`, `completed`, `done`, `total`만 쓴다. 날짜는 따옴표로 감싼 `'YYYY-MM-DD'` 문자열로 적고, 체크 진행은 `done`과 `total`을 함께 적는다(0도 표시).
+- TODO·PROGRESS는 마감 가까운 순, 마감 없으면 뒤로 보인다. DONE은 완료일 최근순 5개와 완료 날짜를 표시한다. 제목이 없거나 지원하지 않는 status인 항목은 무시한다.
+- `config.toml`의 `timeZone = "Asia/Seoul"`을 사용한다. D-n·D+n·D-Day는 서울 날짜의 자정끼리 비교한 빌드 날짜 기준이며 방문할 때 갱신되지 않는다. 날짜 표시를 갱신하려면 다시 빌드한다(수동 Actions 실행 또는 push).

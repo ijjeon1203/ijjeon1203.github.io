@@ -1032,3 +1032,27 @@ a { color: inherit; text-decoration: none; }
     z-index: 30;
   }
 }
+
+/* ---------- Now ---------- */
+.now-updated {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--text-dim);
+}
+#now .block-title { flex-wrap: wrap; }
+.now-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.now-column { min-width: 0; }
+.now-column-title { margin: 0 0 12px; font-size: 0.9rem; color: var(--text-dim); }
+.now-card {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+@media (width < 760px) {
+  .now-board { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
