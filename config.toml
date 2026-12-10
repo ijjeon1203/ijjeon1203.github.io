@@ -1,4 +1,3 @@
-theme = "ananke"
 baseURL = "https://ijjeon1203.github.io/"
 languageCode = "ko-kr"
 title = "JJunney's Blog"
@@ -20,3 +19,12 @@ lastmod = [":git", "lastmod", "date"]
   [markup.tableOfContents]
     startLevel = 1
     endLevel = 3
+
+# 글 사본(content/)과 사이트 자체 페이지(pages/)를 나눈다 — content/ 는 desktopapp Publish 탭이 채운다 (SITE-004·007)
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "pages"
+    target = "content"
