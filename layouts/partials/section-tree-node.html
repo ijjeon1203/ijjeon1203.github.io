@@ -1,0 +1,15 @@
+{{- $section := .section -}}
+{{- $current := .current -}}
+{{- $active := eq $section.RelPermalink $current.RelPermalink -}}
+{{- $ancestor := $section.IsAncestor $current -}}
+<li>
+  <details data-tree-path="{{ $section.RelPermalink }}"{{ if or $active $ancestor }} open{{ end }}>
+    <summary><a href="{{ $section.RelPermalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ partial "func/title.html" $section }} ({{ len $section.RegularPagesRecursive }})</a></summary>
+    <ul>
+      {{ range $section.Sections.ByTitle }}{{ partial "section-tree-node.html" (dict "section" . "current" $current) }}{{ end }}
+      {{ range $section.RegularPages.ByDate.Reverse }}
+      <li class="tree-page"><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $current.RelPermalink }} aria-current="page"{{ end }}>{{ partial "func/title.html" . }}</a></li>
+      {{ end }}
+    </ul>
+  </details>
+</li>

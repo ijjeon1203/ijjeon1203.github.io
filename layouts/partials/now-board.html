@@ -1,0 +1,62 @@
+{{- $schedule := hugo.Data.schedule | default dict -}}
+{{- $tasks := slice -}}
+{{- $today := time.AsTime ((time.In "Asia/Seoul" now).Format "2006-01-02") "Asia/Seoul" -}}
+{{- range $schedule.tasks -}}
+  {{- if and .title (in (slice "todo" "progress" "done") .status) -}}
+    {{- $sort := 253402214400 -}}
+    {{- $dateLabel := "" -}}
+    {{- if eq .status "done" -}}
+      {{- $sort = 0 -}}
+      {{- with .completed -}}
+        {{- $completed := time.AsTime . "Asia/Seoul" -}}
+        {{- $sort = $completed.Unix -}}
+        {{- $dateLabel = $completed.Format "01.02" -}}
+      {{- end -}}
+    {{- else -}}
+      {{- with .due -}}
+        {{- $due := time.AsTime . "Asia/Seoul" -}}
+        {{- $sort = $due.Unix -}}
+        {{- $days := int (div (sub $due.Unix $today.Unix) 86400) -}}
+        {{- $dateLabel = "D-Day" -}}
+        {{- if gt $days 0 -}}
+          {{- $dateLabel = printf "D-%d" $days -}}
+        {{- else if lt $days 0 -}}
+          {{- $dateLabel = printf "D+%d" (mul $days -1) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $tasks = $tasks | append (dict "task" . "sort" $sort "dateLabel" $dateLabel) -}}
+  {{- end -}}
+{{- end -}}
+<section class="block" id="now">
+  <div class="container">
+    <div class="block-head">
+      <h2 class="block-title"><span class="block-index">03</span>Now{{ with $schedule.updated }} <span class="now-updated">발행 {{ (time.AsTime . "Asia/Seoul").Format "01.02" }} 기준</span>{{ end }}</h2>
+    </div>
+    {{ if $tasks }}
+    <div class="now-board">
+      {{ range slice "todo" "progress" "done" }}
+        {{ $status := . }}
+        {{ $cards := where $tasks "task.status" $status }}
+        {{ if eq $status "done" }}
+          {{ $cards = first 5 (sort $cards "sort" "desc") }}
+        {{ else }}
+          {{ $cards = sort $cards "sort" "asc" }}
+        {{ end }}
+        <section class="now-column">
+          <h3 class="now-column-title">{{ upper $status }} ({{ len $cards }})</h3>
+          {{ range $cards }}
+          <div class="now-card">
+            <span>{{ .task.title }}</span>{{ with .dateLabel }} · <span>{{ . }}</span>{{ end }}{{ if and (isset .task "done") (isset .task "total") }} · <span>☑ {{ .task.done }}/{{ .task.total }}</span>{{ end }}
+          </div>
+          {{ else }}
+          <p class="empty-list">없음</p>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+    {{ else }}
+    <p class="empty-list">공개한 일정이 없습니다</p>
+    {{ end }}
+  </div>
+</section>

@@ -1,8 +1,10 @@
 baseURL = "https://ijjeon1203.github.io/"
 languageCode = "ko-kr"
+timeZone = "Asia/Seoul"
 title = "JJunney's Blog"
 enableGitInfo = true
 pluralizeListTitles = false
+disableKinds = ["rss"]
 
 [params]
 github = "ijjeon1203"

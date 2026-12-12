@@ -1,13 +1,18 @@
 {{ define "main" }}
+{{- $hasTree := eq .Kind "section" }}
 <section class="page-hero">
   <div class="container">
     {{ partial "breadcrumb.html" . }}
     <h1 class="page-title">{{ partial "func/title.html" . }}</h1>
-    <p class="page-sub">{{ len .RegularPagesRecursive }} posts</p>
+    {{ if not .RegularPagesRecursive }}<p class="empty-list">아직 글이 없습니다</p>{{ end }}
+    <p class="page-sub">{{ len .RegularPagesRecursive }} posts <span class="sort-label">↓날짜</span></p>
   </div>
 </section>
 
-<div class="container list-body">
+{{ if $hasTree }}<div class="container tree-layout">
+  {{ partial "section-tree.html" . }}
+  <div class="tree-main">{{ end }}
+<div class="{{ if not $hasTree }}container {{ end }}list-body">
   {{ with .Content }}<div class="prose list-intro">{{ . }}</div>{{ end }}
 
   {{ with .Sections }}
@@ -21,4 +26,5 @@
     {{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
   </div>
 </div>
+{{ if $hasTree }}</div></div>{{ end }}
 {{ end }}
