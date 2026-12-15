@@ -321,9 +321,20 @@ a { color: inherit; text-decoration: none; }
   to { transform: scale(3); opacity: 0; }
 }
 
+.hero-quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-quote {
+  width: fit-content;
+  max-width: 100%;
+}
+
 .hero-title {
   margin: 0;
-  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
   line-height: 1.12;
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -335,7 +346,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero-source {
-  margin: 12px 0 0;
+  margin: 6px 0 0;
   text-align: right;
   font-size: 0.85rem;
   color: var(--text-dim);
