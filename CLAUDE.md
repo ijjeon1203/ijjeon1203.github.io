@@ -35,7 +35,9 @@ npx -y pagefind@1.3.0 --site public               # 검색 색인 (Actions 와 �
 - 검색은 Pagefind: 머리 줄 돋보기 → `/search/`(`layouts/_default/search.html`, 페이지 원본 `pages/search.md`). 색인 범위는 `single.html` 의 `data-pagefind-body`(글 본문·제목) — 경로·날짜·목차·이전/다음은 `data-pagefind-ignore`.
 
 ### 콘텐츠 규칙
-- `content/` 는 **발행 사본**이다. 작성자가 원본 폴더에서 `publish: true` 글만 발행 도구로 복사해 넣는다 — 여기서 직접 고치지 않는다(다음 발행 때 덮어쓴다). 지금은 비어 있을 수 있다.
+- `content/` 에는 두 종류의 글이 있다.
+  - **발행 사본** — frontmatter `publish: true`. 작성자가 원본 폴더에서 발행 도구로 복사해 넣는다 — 여기서 직접 고치지 않는다(다음 발행 때 덮어쓴다).
+  - **사이트에서 직접 쓴 글** — frontmatter `origin: github.io`(`publish` 없음). 원본 폴더 없이 이 저장소에서 쓰고 고친다. 발행 도구는 이 글을 지우지 않는다. 새 글을 직접 쓸 때는 `title`·`date`·`origin: github.io` 를 적는다(예: `content/코딩테스트/`, `content/지게차운전기능사/`).
 - 사이트 자체 페이지(검색 등)는 `pages/` 에 둔다. `config.toml` `[module.mounts]` 가 `content/` 와 `pages/` 를 함께 content 로 마운트한다.
 - `content/` 아래 최상위 디렉토리가 곧 섹션이다. 상단 메뉴(`partials/site-header.html`)와 홈의 섹션 카드는 `site.Sections`에서 **자동 생성**되므로 메뉴 설정이 따로 없다. 섹션 URL은 소문자로 변환된다.
 - front matter 가 없는 글도 그린다:
@@ -43,7 +45,7 @@ npx -y pagefind@1.3.0 --site public               # 검색 색인 (Actions 와 �
   - 날짜: `date` 가 없으면 git 커밋 날짜(`enableGitInfo = true`). 사본은 발행 시점 커밋 날짜가 되므로 원본 frontmatter 에 `date` 를 적는다.
 - `developer.md`, `tennis.md`, `book.md`, `movie.md`는 홈의 "Life" 칩으로 `layouts/index.html`에 이름이 들어 있다(없으면 칩이 안 보인다).
 - `content/_index.md`가 `draft: true`면 홈 페이지가 빌드에서 빠진다(과거에 실제로 발생).
-- 홈 히어로는 격언 3개를 위아래로 쌓아 두 열 전체에 두고, 그 아래 버튼·통계와 이미지가 놓인다. 격언 하나와 출처는 격언 길이만큼의 묶음(`.hero-quote`)이고 출처는 그 묶음 안 오른쪽(격언 끝 바로 아래)에 붙는다. 첫 격언만 `h1`이다. GitHub 저장소 카드는 출력하지 않는다.
+- 홈 히어로는 격언 2개를 위아래로 쌓아 두 열 전체에 두고, 그 아래 버튼·통계와 이미지가 놓인다. 격언 하나와 출처는 묶음(`.hero-quote`)이고 출처는 격언 바로 아래 왼쪽에 놓인다. 첫 격언만 `h1`이다. GitHub 저장소 카드는 출력하지 않는다.
 - 푸터는 저작권 한 줄만 표시하고, RSS 출력은 `config.toml`의 `disableKinds`로 끈다.
 
 ### 섹션 트리
